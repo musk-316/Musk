@@ -48,35 +48,47 @@ function renderProducts() {
 }
 
 function openGallery(id) {
-  const p = products.find(item => Number(item.id) === id);
-  if (!p) return;
-  const photos = [p.image_url, ...(Array.isArray(p.extra_images) ? p.extra_images.map(item => typeof item === "string" ? item : item.image_url) : [])].filter(Boolean);
-  if (!photos.length) return;
-  let modal = document.getElementById("productGalleryModal");
-  if (!modal) {
-    modal = document.createElement("div");
-    modal.id = "productGalleryModal";
-    modal.className = "gallery-modal";
-    modal.innerHTML = '<div class="gallery-dialog"><button class="gallery-close" aria-label="Close">×</button><h3 class="gallery-title"></h3><div class="gallery-stage"><button class="gallery-prev" aria-label="Previous">‹</button><img class="gallery-main" alt=""><button class="gallery-next" aria-label="Next">›</button></div><div class="gallery-thumbs"></div></div>';
-    document.body.appendChild(modal);
-    modal.querySelector(".gallery-close").addEventListener("click", () => modal.classList.remove("open"));
-    modal.addEventListener("click", event => { if (event.target === modal) modal.classList.remove("open"); });
-  }
-  let active = 0;
-  const main = modal.querySelector(".gallery-main");
-  const thumbs = modal.querySelector(".gallery-thumbs");
-  const paint = () => {
-    main.src = photos[active];
-    modal.querySelector(".gallery-title").textContent = p.name + " · " + (active + 1) + " / " + photos.length;
-    thumbs.innerHTML = photos.map((url,i) => '<button class="gallery-thumb ' + (i === active ? 'active' : '') + '" data-index="' + i + '"><img src="' + escapeHTML(url) + '" alt="Photo ' + (i+1) + '"></button>').join("");
-    thumbs.querySelectorAll("button").forEach(btn => btn.addEventListener("click", () => { active = Number(btn.dataset.index); paint(); }));
-  };
-  modal.querySelector(".gallery-prev").onclick = () => { active = (active + photos.length - 1) % photos.length; paint(); };
-  modal.querySelector(".gallery-next").onclick = () => { active = (active + 1) % photos.length; paint(); };
-  paint();
-  modal.classList.add("open");
+  renderProductDetail(id);
 }
 
+function renderProductDetail(id) {
+  const p = products.find(item => Number(item.id) === Number(id));
+  if (!p) return;
+  const photos = [p.image_url, ...(Array.isArray(p.extra_images) ? p.extra_images.map(item => typeof item === "string" ? item : item.image_url) : [])].filter(Boolean);
+  let detail = document.getElementById("productDetail");
+  if (!detail) {
+    detail = document.createElement("section");
+    detail.id = "productDetail";
+    detail.className = "product-detail-section";
+    document.getElementById("shop").insertAdjacentElement("afterend", detail);
+  }
+  const extraPhotos = photos.slice(1);
+  const photoMarkup = photos.length
+    ? photos.map((url, index) => '<figure class="detail-photo"><img src="' + escapeHTML(url) + '" alt="' + escapeHTML(p.name) + ' photo ' + (index + 1) + '" loading="lazy"><figcaption>VIEW ' + String(index + 1).padStart(2, "0") + ' / ' + String(photos.length).padStart(2, "0") + '</figcaption></figure>').join("")
+    : '<div class="detail-no-photo">Product photos will be added soon.</div>';
+  const related = products.filter(item => Number(item.id) !== Number(p.id)).slice(0, 4);
+  detail.innerHTML =
+    '<div class="detail-topline"><span>THE MUSK COLLECTION</span><button class="detail-back" type="button">← BACK TO COLLECTION</button></div>' +
+    '<div class="detail-layout"><div class="detail-photo-column">' + photoMarkup + '</div>' +
+    '<div class="detail-info-column"><p class="eyebrow">PRODUCT DETAILS</p><h2>' + escapeHTML(p.name) + '</h2>' +
+    '<p class="detail-category">' + escapeHTML(p.category || "MUSK") + (p.product_type === "set" ? ' · SET / BUNDLE' : '') + '</p>' +
+    '<p class="detail-price">' + money(p.price) + '</p>' +
+    (p.description ? '<p class="detail-description">' + escapeHTML(p.description) + '</p>' : '') +
+    (p.product_type === "set" && p.set_contents ? '<div class="detail-includes"><span>WHAT’S INCLUDED</span><p>' + escapeHTML(p.set_contents) + '</p></div>' : '') +
+    '<button class="detail-add" type="button" data-detail-add="' + Number(p.id) + '">ADD TO BAG +</button>' +
+    '<p class="detail-photo-count">' + photos.length + (photos.length === 1 ? ' PHOTO' : ' PHOTOS') + ' · SCROLL TO EXPLORE EVERY ANGLE</p></div></div>' +
+    (related.length ? '<div class="detail-more"><p class="eyebrow">KEEP EXPLORING</p><h3>More to explore<span>.</span></h3><div class="detail-related">' + related.map(item => '<button class="related-piece" type="button" data-related="' + Number(item.id) + '">' + (item.image_url ? '<img src="' + escapeHTML(item.image_url) + '" alt="' + escapeHTML(item.name) + '" loading="lazy">' : '<span class="related-placeholder">MUSK</span>') + '<span>' + escapeHTML(item.name) + '</span><strong>' + money(item.price) + '</strong></button>').join("") + '</div></div>' : '');
+  detail.hidden = false;
+  detail.querySelector(".detail-back").addEventListener("click", () => {
+    document.getElementById("shop").scrollIntoView({ behavior: "smooth", block: "start" });
+  });
+  detail.querySelector("[data-detail-add]").addEventListener("click", () => addToCart(Number(p.id)));
+  detail.querySelectorAll("[data-related]").forEach(button => button.addEventListener("click", () => {
+    renderProductDetail(Number(button.dataset.related));
+    detail.scrollIntoView({ behavior: "smooth", block: "start" });
+  }));
+  detail.scrollIntoView({ behavior: "smooth", block: "start" });
+}
 function addToCart(id) {
   const product = products.find(p => Number(p.id) === id);
   if (!product) return;
