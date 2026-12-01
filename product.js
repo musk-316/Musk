@@ -21,7 +21,7 @@ async function showProduct(){
  root.querySelector("#wishlistToggle").addEventListener("click",()=>{let ids=readWish(),exists=ids.includes(String(p.id));localStorage.setItem(wishKey,JSON.stringify(exists?ids.filter(x=>x!==String(p.id)):[...ids,String(p.id)]));const b=root.querySelector("#wishlistToggle");b.classList.toggle("saved",!exists);b.textContent=exists?"♡ ADD TO WISHLIST":"♥ SAVED TO WISHLIST";});
  root.querySelector("#orderOnInstagram").addEventListener("click",()=>{
   const note=root.querySelector("#productOrderNote");
-  const message=p.name;
+  const message="Hey! I’m interested in the "+p.name+" from your MUSK brand. Could you please share more details?";
   let copied=false;
   // Copy synchronously during the click, before navigating away.
   const field=document.createElement("textarea");
