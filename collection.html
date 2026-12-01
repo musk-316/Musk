@@ -5,7 +5,7 @@
 <title>Collection — MUSK</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=20261201-collection">
+<link rel="stylesheet" href="style.css?v=20261201-reviews-wishlist">
 <style>
 .collection-page{background:#f0ece5;color:#17130f;min-height:75vh;padding:65px 7% 95px}
 .collection-head{display:flex;justify-content:space-between;align-items:end;gap:20px;margin-bottom:32px}
@@ -27,16 +27,17 @@
 .collection-empty{padding:50px 0;color:#776d60}
 @media(max-width:900px){.collection-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.collection-page{padding:50px 5% 70px}}
 @media(max-width:480px){.collection-grid{gap:11px}.collection-card-info{padding:11px}.collection-card-info h2{font-size:15px}.collection-head{display:block}}
+.collection-heart{position:absolute;top:12px;right:12px;width:38px;height:38px;border:1px solid #b9945b;background:#0b0a09d9;color:#f5f0e7;font-size:23px;cursor:pointer;z-index:2}.collection-heart.saved{background:#c5a16b;color:#100d08}
 </style>
 </head>
 <body>
 <div class="announcement">EVERYDAY COMFORT. YOUR OWN CLASS. <span>✦</span> MADE FOR YOUR MOVE.</div>
-<header class="site-header"><a class="brand" href="index.html"><img src="musk-logo.jpg" alt="MUSK"></a><nav><a href="index.html">Home</a><a href="collection.html">Shop</a></nav><a class="cart-button" href="index.html">BACK HOME</a></header>
+<header class="site-header"><a class="brand" href="index.html"><img src="musk-logo.jpg" alt="MUSK"></a><nav><a href="index.html">Home</a><a href="collection.html">Shop</a><a href="wishlist.html">Wishlist ♡</a></nav><a class="cart-button" href="index.html">BACK HOME</a></header>
 <main class="collection-page">
 <div class="collection-head"><div><p class="eyebrow">FIND YOUR FIT</p><h1>The collection<span>.</span></h1></div><p>Explore every MUSK piece. Select a product to see its full details.</p></div>
 <div class="collection-filters" id="collectionFilters"><button class="collection-filter active" data-filter="All">All pieces</button><button class="collection-filter" data-filter="Tees">Tees</button><button class="collection-filter" data-filter="Hoodies">Hoodies</button><button class="collection-filter" data-filter="Basics">Basics</button><button class="collection-filter" data-filter="Bottoms">Bottoms</button><button class="collection-filter" data-filter="Accessories">Accessories</button></div>
 <div class="collection-grid" id="collectionGrid"><p class="collection-empty">Loading the collection…</p></div>
 </main>
 <footer><a class="footer-brand" href="index.html">MUSK</a><p>WEAR YOUR LEGACY.</p><small>© 2026 MUSK. All rights reserved.</small></footer>
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script><script src="supabase-config.js"></script><script src="collection.js?v=20261201-collection"></script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script><script src="supabase-config.js"></script><script src="collection.js?v=20261201-reviews-wishlist"></script>
 </body></html>
