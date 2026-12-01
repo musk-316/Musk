@@ -48,3 +48,5 @@
 .detail-photo img{display:block;width:100%;height:auto;max-height:850px;object-fit:contain;background:#17130f}
 .detail-photo figcaption{padding:10px 13px;color:#b9945b;font-size:9px;letter-spacing:2px}
 @media(max-width:800px){.detail-main-wrap{margin-top:22px}.detail-main-photo img{max-height:none}.detail-info-column{padding:28px 0 32px}.detail-extra-photos{margin-top:28px}}
+
+.newsletter-note{color:#a9a094;font-size:13px;line-height:1.8;align-self:center}
