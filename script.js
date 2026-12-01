@@ -147,10 +147,5 @@ document.getElementById("closeCart").addEventListener("click", closeCart);
 document.getElementById("cartOverlay").addEventListener("click", closeCart);
 document.getElementById("menuToggle").addEventListener("click", () => document.getElementById("mainNav").classList.toggle("open"));
 document.querySelectorAll("#mainNav a").forEach(link => link.addEventListener("click", () => document.getElementById("mainNav").classList.remove("open")));
-document.getElementById("newsletterForm").addEventListener("submit", event => {
-  event.preventDefault();
-  document.getElementById("newsletterMessage").textContent = "Thanks! Newsletter signup will be available soon.";
-  event.target.reset();
-});
-document.getElementById("checkoutButton").addEventListener("click", () => alert("Online checkout is not connected yet. Contact MUSK to place an order."));
+// Newsletter and checkout are intentionally marked unavailable until real services are connected.
 loadProducts();
