@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#090807">
+  <title>MUSK — Admin</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="admin.css">
+</head>
+<body>
+  <header class="admin-header">
+    <a href="index.html" class="admin-brand">MUSK <span>ADMIN</span></a>
+    <a href="index.html" class="back-link">VIEW STORE ↗</a>
+  </header>
+
+  <main class="admin-main">
+    <section class="login-panel" id="loginPanel">
+      <p class="eyebrow">PRIVATE STORE ACCESS</p>
+      <h1>Welcome <em>back.</em></h1>
+      <p class="muted">Sign in with the admin account you create in Supabase.</p>
+      <form id="loginForm">
+        <label>Email address<input id="loginEmail" type="email" autocomplete="username" required></label>
+        <label>Password<input id="loginPassword" type="password" autocomplete="current-password" required></label>
+        <button class="gold-button" type="submit">SIGN IN ↗</button>
+        <p class="form-message" id="loginMessage" role="status"></p>
+      </form>
+    </section>
+
+    <section class="dashboard hidden" id="dashboard">
+      <div class="dashboard-heading">
+        <div><p class="eyebrow">YOUR STORE CONTROL ROOM</p><h1>Manage <em>products.</em></h1><p class="muted" id="signedInAs"></p></div>
+        <button class="outline-button" id="signOutButton">SIGN OUT</button>
+      </div>
+      <div class="admin-columns">
+        <form class="editor-panel" id="productForm">
+          <h2 id="editorTitle">Add a product</h2>
+          <input type="hidden" id="productId">
+          <label>Product name<input id="productName" maxlength="100" required placeholder="e.g. Classic black tee"></label>
+          <div class="two-fields">
+            <label>Price (PKR)<input id="productPrice" type="number" min="0" step="1" required placeholder="1299"></label>
+            <label>Category<select id="productCategory"><option>Tees</option><option>Hoodies</option><option>Basics</option><option>Bottoms</option><option>Accessories</option></select></label>
+          </div>
+          <label>Short label (optional)<input id="productTag" maxlength="30" placeholder="NEW / BESTSELLER"></label>
+          <label>Description<textarea id="productDescription" rows="4" maxlength="1000" placeholder="Tell customers about this item"></textarea></label>
+          <label>Product photo<input id="productImage" type="file" accept="image/png,image/jpeg,image/webp"></label>
+          <p class="hint">Use your own product photos. JPG, PNG or WebP.</p>
+          <div class="editor-actions"><button class="gold-button" type="submit" id="saveProductButton">SAVE PRODUCT</button><button class="outline-button hidden" type="button" id="cancelEditButton">CANCEL</button></div>
+          <p class="form-message" id="productMessage" role="status"></p>
+        </form>
+        <section class="products-panel">
+          <div class="products-title"><h2>Your products</h2><button class="outline-button" id="refreshButton">REFRESH</button></div>
+          <div id="adminProducts" class="admin-products"><p class="muted">Sign in to load your products.</p></div>
+        </section>
+      </div>
+    </section>
+  </main>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="supabase-config.js"></script>
+  <script src="admin.js"></script>
+</body>
+</html>
