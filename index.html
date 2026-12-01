@@ -9,7 +9,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css?v=20261201-collection">
+  <link rel="stylesheet" href="style.css?v=20261201-fixes">
 </head>
 <body>
   <div class="announcement">EVERYDAY COMFORT. YOUR OWN CLASS. <span>✦</span> MADE FOR YOUR MOVE.</div>
@@ -54,7 +54,6 @@
         <button class="filter" data-filter="Basics">Basics</button>
       </div>
       <div class="product-grid" id="productGrid"></div>
-      <p class="demo-note">Sample products and prices are for preview. Replace them with your real collection before launch.</p>
     </section>
 
     <section class="statement" id="values">
@@ -66,15 +65,14 @@
 
     <section class="newsletter">
       <div><p class="eyebrow">STAY IN THE LOOP</p><h2>Be first to know.</h2><p>New drops, fresh fits and MUSK updates.</p></div>
-      <form id="newsletterForm"><input type="email" placeholder="Your email address" required><button class="gold-button" type="submit">JOIN THE LIST ↗</button></form>
-      <small id="newsletterMessage"></small>
+      <p class="newsletter-note">Newsletter sign-ups are not available yet. Follow our store updates for new drops.</p>
     </section>
   </main>
 
   <footer>
     <a class="footer-brand" href="#">MUSK</a>
     <p>WEAR YOUR LEGACY.</p>
-    <div class="footer-links"><a href="collection.html">Shop</a><a href="#story">Our story</a><a href="mailto:hello@musk.example">Contact</a><a href="admin.html">Admin</a></div>
+    <div class="footer-links"><a href="collection.html">Shop</a><a href="wishlist.html">Wishlist</a><a href="#story">Our story</a><a href="admin.html">Admin</a></div>
     <small>© 2026 MUSK. All rights reserved.</small>
   </footer>
 
@@ -82,7 +80,7 @@
   <aside class="cart-drawer" id="cartDrawer" aria-label="Shopping bag">
     <div class="cart-head"><h2>Your bag</h2><button id="closeCart" aria-label="Close bag">✕</button></div>
     <div id="cartItems" class="cart-items"><p class="empty-cart">Your bag is waiting for something good.</p></div>
-    <div class="cart-bottom"><div><span>Subtotal</span><strong id="cartTotal">PKR 0</strong></div><button class="gold-button" id="checkoutButton">CONTINUE</button><small>Preview store: checkout is not connected yet.</small></div>
+    <div class="cart-bottom"><div><span>Subtotal</span><strong id="cartTotal">PKR 0</strong></div><button class="gold-button" id="checkoutButton" disabled>CHECKOUT COMING SOON</button><small>Online ordering is not available yet. Your bag is a saved preview only.</small></div>
   </aside>
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
   <script src="supabase-config.js"></script>
