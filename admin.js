@@ -67,8 +67,11 @@
     $("productPrice").value = p.price;
     $("productCategory").value = p.category;
     $("productTag").value = p.tag || "";
+    $("productType").value = p.product_type || "single";
+    $("setContents").value = p.set_contents || "";
     $("productDescription").value = p.description || "";
     $("productImage").value = "";
+    $("extraImages").value = "";
     $("editorTitle").textContent = "Edit product";
     $("saveProductButton").textContent = "UPDATE PRODUCT";
     $("cancelEditButton").classList.remove("hidden");
@@ -112,13 +115,23 @@
       const existing = products.find(p => p.id === Number(id));
       const payload = {
         name:$("productName").value.trim(),
+        product_type:$("productType").value,
+        set_contents:$("setContents").value.trim(),
         category:$("productCategory").value,
         price:Number($("productPrice").value),
         tag:$("productTag").value.trim(),
         description:$("productDescription").value.trim()
       };
       const file = $("productImage").files[0];
+      const extraFiles = Array.from($("extraImages").files || []);
       if (file) Object.assign(payload, await uploadImage(file));
+      if (extraFiles.length) {
+        const uploaded = await Promise.all(extraFiles.map(uploadImage));
+        const previous = existing && Array.isArray(existing.extra_images) ? existing.extra_images : [];
+        payload.extra_images = [...previous, ...uploaded.map(item => ({ image_url:item.image_url, image_path:item.image_path }))];
+      } else if (existing) {
+        payload.extra_images = Array.isArray(existing.extra_images) ? existing.extra_images : [];
+      }
       if (id) {
         const { error } = await db.from("products").update(payload).eq("id", Number(id));
         if (error) throw error;
