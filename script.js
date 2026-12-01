@@ -37,11 +37,44 @@ function renderProducts() {
     card.innerHTML = '<div class="product-image">' + image + (p.tag ? '<span class="tag">' + escapeHTML(p.tag) + '</span>' : '') + '</div>' +
       '<div class="product-info"><h3>' + escapeHTML(p.name) + '</h3>' +
       '<div class="product-meta"><span>' + escapeHTML(p.category) + '</span><strong>' + money(p.price) + '</strong></div>' +
+      (p.product_type === "set" ? '<p class="product-description"><strong>SET:</strong> ' + escapeHTML(p.set_contents || "Bundle") + '</p>' : '') +
       (p.description ? '<p class="product-description">' + escapeHTML(p.description) + '</p>' : '') +
+      '<button class="gallery-button" data-gallery="' + Number(p.id) + '">VIEW PHOTOS (' + (1 + (Array.isArray(p.extra_images) ? p.extra_images.length : 0)) + ')</button>' +
       '<button class="add-button" data-id="' + Number(p.id) + '">ADD TO BAG +</button></div>';
     grid.appendChild(card);
   });
   grid.querySelectorAll(".add-button").forEach(button => button.addEventListener("click", () => addToCart(Number(button.dataset.id))));
+  grid.querySelectorAll(".gallery-button").forEach(button => button.addEventListener("click", () => openGallery(Number(button.dataset.gallery))));
+}
+
+function openGallery(id) {
+  const p = products.find(item => Number(item.id) === id);
+  if (!p) return;
+  const photos = [p.image_url, ...(Array.isArray(p.extra_images) ? p.extra_images.map(item => typeof item === "string" ? item : item.image_url) : [])].filter(Boolean);
+  if (!photos.length) return;
+  let modal = document.getElementById("productGalleryModal");
+  if (!modal) {
+    modal = document.createElement("div");
+    modal.id = "productGalleryModal";
+    modal.className = "gallery-modal";
+    modal.innerHTML = '<div class="gallery-dialog"><button class="gallery-close" aria-label="Close">×</button><h3 class="gallery-title"></h3><div class="gallery-stage"><button class="gallery-prev" aria-label="Previous">‹</button><img class="gallery-main" alt=""><button class="gallery-next" aria-label="Next">›</button></div><div class="gallery-thumbs"></div></div>';
+    document.body.appendChild(modal);
+    modal.querySelector(".gallery-close").addEventListener("click", () => modal.classList.remove("open"));
+    modal.addEventListener("click", event => { if (event.target === modal) modal.classList.remove("open"); });
+  }
+  let active = 0;
+  const main = modal.querySelector(".gallery-main");
+  const thumbs = modal.querySelector(".gallery-thumbs");
+  const paint = () => {
+    main.src = photos[active];
+    modal.querySelector(".gallery-title").textContent = p.name + " · " + (active + 1) + " / " + photos.length;
+    thumbs.innerHTML = photos.map((url,i) => '<button class="gallery-thumb ' + (i === active ? 'active' : '') + '" data-index="' + i + '"><img src="' + escapeHTML(url) + '" alt="Photo ' + (i+1) + '"></button>').join("");
+    thumbs.querySelectorAll("button").forEach(btn => btn.addEventListener("click", () => { active = Number(btn.dataset.index); paint(); }));
+  };
+  modal.querySelector(".gallery-prev").onclick = () => { active = (active + photos.length - 1) % photos.length; paint(); };
+  modal.querySelector(".gallery-next").onclick = () => { active = (active + 1) % photos.length; paint(); };
+  paint();
+  modal.classList.add("open");
 }
 
 function addToCart(id) {
