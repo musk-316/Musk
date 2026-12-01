@@ -42,10 +42,13 @@
             <label>Price (PKR)<input id="productPrice" type="number" min="0" step="1" required placeholder="1299"></label>
             <label>Category<select id="productCategory"><option>Tees</option><option>Hoodies</option><option>Basics</option><option>Bottoms</option><option>Accessories</option></select></label>
           </div>
+          <label>Product type<select id="productType"><option value="single">Single product</option><option value="set">Set / Bundle</option></select></label>
+          <label>What's included? (for sets)<textarea id="setContents" rows="2" maxlength="500" placeholder="e.g. Hoodie + matching trousers"></textarea></label>
           <label>Short label (optional)<input id="productTag" maxlength="30" placeholder="NEW / BESTSELLER"></label>
           <label>Description<textarea id="productDescription" rows="4" maxlength="1000" placeholder="Tell customers about this item"></textarea></label>
-          <label>Product photo<input id="productImage" type="file" accept="image/png,image/jpeg,image/webp"></label>
-          <p class="hint">Use your own product photos. JPG, PNG or WebP.</p>
+          <label>Main product photo<input id="productImage" type="file" accept="image/png,image/jpeg,image/webp"></label>
+          <label>Extra product photos (select multiple)<input id="extraImages" type="file" accept="image/png,image/jpeg,image/webp" multiple></label>
+          <p class="hint">First photo is the main image. Add front, back, side and detail photos. JPG, PNG or WebP.</p>
           <div class="editor-actions"><button class="gold-button" type="submit" id="saveProductButton">SAVE PRODUCT</button><button class="outline-button hidden" type="button" id="cancelEditButton">CANCEL</button></div>
           <p class="form-message" id="productMessage" role="status"></p>
         </form>
