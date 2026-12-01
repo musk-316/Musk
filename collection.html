@@ -29,6 +29,7 @@
 @media(max-width:480px){.collection-grid{gap:11px}.collection-card-info{padding:11px}.collection-card-info h2{font-size:15px}.collection-head{display:block}}
 .collection-heart{position:absolute;top:12px;right:12px;width:38px;height:38px;border:1px solid #b9945b;background:#0b0a09d9;color:#f5f0e7;font-size:23px;cursor:pointer;z-index:2}.collection-heart.saved{background:#c5a16b;color:#100d08}
 </style>
+  <link rel="manifest" href="manifest.webmanifest">
 </head>
 <body>
 <div class="announcement">EVERYDAY COMFORT. YOUR OWN CLASS. <span>✦</span> MADE FOR YOUR MOVE.</div>
@@ -40,4 +41,9 @@
 </main>
 <footer><a class="footer-brand" href="index.html">MUSK</a><p>WEAR YOUR LEGACY.</p><small>© 2026 MUSK. All rights reserved.</small></footer>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script><script src="supabase-config.js"></script><script src="collection.js?v=20261201-reviews-wishlist"></script>
+<script>
+if ("serviceWorker" in navigator) {
+ window.addEventListener("load", () => navigator.serviceWorker.register("./sw.js").catch(error => console.warn("MUSK offline setup:", error)));
+}
+</script>
 </body></html>
