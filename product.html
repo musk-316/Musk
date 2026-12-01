@@ -10,6 +10,15 @@
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="style.css?v=20261201-daraz-style">
   <style>
+
+    .product-page-image-area{position:sticky;top:105px;min-width:0}
+    .product-page-main-image{position:relative;overflow:hidden}
+    .product-page-main-image img{transition:opacity .15s ease}
+    .product-image-arrow{position:absolute;top:50%;transform:translateY(-50%);width:42px;height:42px;border:1px solid #c5a16b;background:#0b0a09dd;color:#f5f0e7;font-size:27px;line-height:1;display:grid;place-items:center;cursor:pointer;z-index:2}
+    .product-image-arrow:hover{background:#c5a16b;color:#100d08}
+    .product-image-arrow.prev{left:14px}
+    .product-image-arrow.next{right:14px}
+    .product-image-counter{position:absolute;right:14px;bottom:14px;background:#0b0a09d9;color:#f5f0e7;padding:7px 10px;font-size:10px;letter-spacing:1px}
     .product-page-layout{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(300px,.9fr);gap:42px;align-items:start;max-width:1200px}
     .product-page-main-image{position:sticky;top:105px}
     .product-page-main-image img{width:100%;max-height:680px;aspect-ratio:4/5;object-fit:contain}
@@ -21,7 +30,7 @@
     .product-page-gallery{max-width:1200px}
     .product-page-gallery h2{color:#d5b47f}
     .product-page-extra img{max-height:760px}
-    @media(max-width:800px){.product-page-layout{grid-template-columns:1fr;gap:16px}.product-page-main-image{position:static}.product-page-main-image img{aspect-ratio:4/5;max-height:600px}.product-page-info{padding:22px 0 30px}}
+    @media(max-width:800px){.product-page-layout{grid-template-columns:1fr;gap:16px}.product-page-image-area{position:static}.product-page-main-image{position:relative}.product-page-main-image img{aspect-ratio:4/5;max-height:600px}.product-page-info{padding:22px 0 30px}}
 
     .product-page{min-height:70vh;background:#0b0a09;color:#f5f0e7;padding:42px 7% 90px}
     .product-page-top{display:flex;justify-content:space-between;align-items:center;gap:18px;border-bottom:1px solid #ffffff24;padding-bottom:20px}
@@ -57,6 +66,6 @@
   <footer><a class="footer-brand" href="index.html">MUSK</a><p>WEAR YOUR LEGACY.</p><small>© 2026 MUSK. All rights reserved.</small></footer>
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
   <script src="supabase-config.js"></script>
-  <script src="product.js?v=20261201-page"></script>
+  <script src="product.js?v=20261201-arrows"></script>
 </body>
 </html>
