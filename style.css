@@ -3,3 +3,35 @@
 
 .gallery-button{margin-top:12px;width:100%;padding:10px;background:transparent;border:1px solid #b7aa98;color:#29221a;font-size:9px;font-weight:700;letter-spacing:1.3px;cursor:pointer}.gallery-button:hover{background:#e1d8ca}
 .gallery-modal{display:none;position:fixed;inset:0;z-index:100;background:#000d;align-items:center;justify-content:center;padding:20px}.gallery-modal.open{display:flex}.gallery-dialog{position:relative;width:min(760px,100%);max-height:90vh;overflow:auto;background:#f0ece5;color:#17130f;padding:22px}.gallery-close{position:absolute;right:18px;top:12px;border:0;background:none;font-size:30px;cursor:pointer;color:#17130f}.gallery-title{font:500 22px "Playfair Display",serif;margin:5px 45px 18px 0}.gallery-stage{display:flex;align-items:center;justify-content:space-between;gap:10px}.gallery-main{width:min(560px,75%);height:min(58vh,520px);object-fit:contain;background:#ded7cc}.gallery-prev,.gallery-next{border:1px solid #b7aa98;background:transparent;font-size:28px;width:40px;height:48px;cursor:pointer}.gallery-thumbs{display:flex;gap:9px;overflow-x:auto;margin-top:14px}.gallery-thumb{border:2px solid transparent;padding:0;background:none;flex:0 0 66px;height:76px;cursor:pointer}.gallery-thumb.active{border-color:#a47d45}.gallery-thumb img{width:100%;height:100%;object-fit:cover}
+
+
+/* Full-page product details and natural scrolling photo gallery */
+.product-detail-section{background:#0d0b08;color:#f4eee4;padding:64px 7% 80px;scroll-margin-top:84px;border-top:1px solid #b9945b55}
+.detail-topline{display:flex;justify-content:space-between;align-items:center;gap:16px;padding-bottom:22px;border-bottom:1px solid #ffffff24;color:#c6a36d;font-size:10px;letter-spacing:2px;font-weight:700}
+.detail-back{background:transparent;border:1px solid #927448;color:#e8dfd1;padding:11px 15px;font-size:9px;letter-spacing:1.3px;cursor:pointer}
+.detail-layout{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(280px,.8fr);gap:7%;align-items:start;padding-top:35px}
+.detail-photo-column{min-width:0}
+.detail-photo{margin:0 0 22px;background:#17130f}
+.detail-photo img{display:block;width:100%;height:auto;max-height:850px;object-fit:contain;background:#17130f}
+.detail-photo figcaption{padding:10px 13px;color:#b9945b;font-size:9px;letter-spacing:2px}
+.detail-info-column{position:sticky;top:110px;padding:25px 0}
+.detail-info-column h2{font:500 clamp(32px,4vw,54px)/1.12 "Playfair Display",serif;margin:17px 0 12px}
+.detail-category{color:#b9a991;font-size:11px;letter-spacing:1.5px;text-transform:uppercase}
+.detail-price{font:500 24px "Playfair Display",serif;color:#d5b47f;margin:25px 0}
+.detail-description{font-size:13px;line-height:1.9;color:#c8beb0;white-space:pre-line}
+.detail-includes{border-top:1px solid #ffffff24;margin-top:25px;padding-top:18px}
+.detail-includes span{font-size:9px;letter-spacing:2px;color:#c6a36d;font-weight:700}
+.detail-includes p{font-size:12px;line-height:1.8;color:#c8beb0;white-space:pre-line}
+.detail-add{width:100%;margin-top:25px;padding:16px;background:#c5a16b;color:#100d08;border:0;font-size:10px;font-weight:700;letter-spacing:1.7px;cursor:pointer}
+.detail-photo-count{font-size:9px;line-height:1.7;color:#928575;letter-spacing:1.2px;margin-top:18px}
+.detail-no-photo{padding:70px 20px;background:#211b13;color:#c6a36d;text-align:center}
+.detail-more{margin-top:60px;border-top:1px solid #ffffff24;padding-top:35px}
+.detail-more h3{font:500 38px "Playfair Display",serif;margin:12px 0 25px}
+.detail-more h3 span{color:#c5a16b}
+.detail-related{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
+.related-piece{display:flex;flex-direction:column;text-align:left;gap:9px;background:transparent;border:0;padding:0;color:#f4eee4;cursor:pointer;min-width:0}
+.related-piece img,.related-placeholder{width:100%;aspect-ratio:4/5;object-fit:cover;background:#211b13}
+.related-placeholder{display:grid;place-items:center;color:#c5a16b;font:24px "Playfair Display",serif}
+.related-piece>span:not(.related-placeholder){font-size:12px}
+.related-piece strong{font-size:11px;color:#d5b47f}
+@media(max-width:800px){.detail-layout{grid-template-columns:1fr;gap:12px}.detail-info-column{position:static;grid-row:1;padding:8px 0 22px}.detail-photo-column{grid-row:2}.detail-related{grid-template-columns:repeat(2,minmax(0,1fr))}.product-detail-section{padding:45px 5% 60px}.detail-topline{align-items:flex-start;flex-direction:column}.detail-photo img{max-height:none}}
