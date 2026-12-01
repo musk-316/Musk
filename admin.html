@@ -7,7 +7,7 @@
   <title>MUSK — Admin</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="admin.css">
+  <link rel="stylesheet" href="admin.css?v=20261201-photo-editor">
 </head>
 <body>
   <header class="admin-header">
@@ -49,6 +49,7 @@
           <label>Main product photo<input id="productImage" type="file" accept="image/png,image/jpeg,image/webp"></label>
           <label>Extra product photos (select multiple)<input id="extraImages" type="file" accept="image/png,image/jpeg,image/webp" multiple></label>
           <p class="hint">First photo is the main image. Add front, back, side and detail photos. JPG, PNG or WebP.</p>
+          <div id="existingExtraImages" class="existing-extra-images" aria-live="polite"></div>
           <div class="editor-actions"><button class="gold-button" type="submit" id="saveProductButton">SAVE PRODUCT</button><button class="outline-button hidden" type="button" id="cancelEditButton">CANCEL</button></div>
           <p class="form-message" id="productMessage" role="status"></p>
         </form>
