@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#090807">
+  <title>MUSK — Wear Your Legacy</title>
+  <meta name="description" content="MUSK — budget-friendly, comfortable clothing for youth. Wear your legacy.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="announcement">EVERYDAY COMFORT. YOUR OWN CLASS. <span>✦</span> MADE FOR YOUR MOVE.</div>
+  <header class="site-header">
+    <a class="brand" href="#" aria-label="MUSK home">
+      <img src="musk-logo.jpg" alt="MUSK — Wear Your Legacy">
+    </a>
+    <button class="menu-toggle" id="menuToggle" aria-label="Open menu">☰</button>
+    <nav id="mainNav">
+      <a href="#shop">Shop</a><a href="#story">Our Story</a><a href="#values">Why MUSK</a>
+    </nav>
+    <button class="cart-button" id="openCart">BAG <span id="cartCount">0</span></button>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="hero-shade"></div>
+      <div class="hero-content">
+        <p class="eyebrow">THE EVERYDAY COLLECTION · 2026</p>
+        <h1>Wear your<br><em>legacy.</em></h1>
+        <p class="hero-copy">Comfort that moves with you. Style that speaks for you.<br>Find your look without stretching your budget.</p>
+        <a class="gold-button" href="#shop">EXPLORE THE COLLECTION <span>↗</span></a>
+      </div>
+      <div class="hero-note"><span>01 / 03</span><i></i> YOUR STYLE. YOUR STORY.</div>
+    </section>
+
+    <section class="intro" id="story">
+      <p class="eyebrow">A DIFFERENT KIND OF EVERYDAY</p>
+      <h2>Good style shouldn't<br>come with a <em>big price.</em></h2>
+      <p>MUSK is made for a generation that does things its own way. Easy-to-wear essentials, thoughtful details and prices that make sense — so you can show up as yourself, every day.</p>
+    </section>
+
+    <section class="shop-section" id="shop">
+      <div class="section-heading">
+        <div><p class="eyebrow">FIND YOUR FIT</p><h2>The collection<span>.</span></h2></div>
+        <p>Everyday pieces. Endless ways to make them yours.</p>
+      </div>
+      <div class="filters" id="filters">
+        <button class="filter active" data-filter="All">All pieces</button>
+        <button class="filter" data-filter="Tees">Tees</button>
+        <button class="filter" data-filter="Hoodies">Hoodies</button>
+        <button class="filter" data-filter="Basics">Basics</button>
+      </div>
+      <div class="product-grid" id="productGrid"></div>
+      <p class="demo-note">Sample products and prices are for preview. Replace them with your real collection before launch.</p>
+    </section>
+
+    <section class="statement" id="values">
+      <div class="statement-mark">M<span>✦</span></div>
+      <p class="eyebrow">MORE THAN WHAT YOU WEAR</p>
+      <h2>Not here to fit in.<br><em>Here to be you.</em></h2>
+      <p>Comfort first. Confidence always. Individuality in every detail.</p>
+    </section>
+
+    <section class="newsletter">
+      <div><p class="eyebrow">STAY IN THE LOOP</p><h2>Be first to know.</h2><p>New drops, fresh fits and MUSK updates.</p></div>
+      <form id="newsletterForm"><input type="email" placeholder="Your email address" required><button class="gold-button" type="submit">JOIN THE LIST ↗</button></form>
+      <small id="newsletterMessage"></small>
+    </section>
+  </main>
+
+  <footer>
+    <a class="footer-brand" href="#">MUSK</a>
+    <p>WEAR YOUR LEGACY.</p>
+    <div class="footer-links"><a href="#shop">Shop</a><a href="#story">Our story</a><a href="mailto:hello@musk.example">Contact</a></div>
+    <small>© 2026 MUSK. All rights reserved.</small>
+  </footer>
+
+  <div class="cart-overlay" id="cartOverlay"></div>
+  <aside class="cart-drawer" id="cartDrawer" aria-label="Shopping bag">
+    <div class="cart-head"><h2>Your bag</h2><button id="closeCart" aria-label="Close bag">✕</button></div>
+    <div id="cartItems" class="cart-items"><p class="empty-cart">Your bag is waiting for something good.</p></div>
+    <div class="cart-bottom"><div><span>Subtotal</span><strong id="cartTotal">PKR 0</strong></div><button class="gold-button" id="checkoutButton">CONTINUE</button><small>Preview store: checkout is not connected yet.</small></div>
+  </aside>
+  <script src="script.js"></script>
+</body>
+</html>
