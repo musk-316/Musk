@@ -1,0 +1,11 @@
+{
+ "name":"MUSK — Wear Your Legacy",
+ "short_name":"MUSK",
+ "description":"MUSK clothing collection",
+ "start_url":"./index.html",
+ "scope":"./",
+ "display":"standalone",
+ "background_color":"#090807",
+ "theme_color":"#090807",
+ "icons":[{"src":"./musk-logo.jpg","sizes":"any","type":"image/jpeg","purpose":"any"}]
+}
