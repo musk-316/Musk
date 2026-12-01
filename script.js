@@ -44,7 +44,7 @@ function renderProducts() {
     grid.appendChild(card);
   });
   grid.querySelectorAll(".add-button").forEach(button => button.addEventListener("click", () => addToCart(Number(button.dataset.id))));
-  grid.querySelectorAll(".gallery-button").forEach(button => button.addEventListener("click", () => openGallery(Number(button.dataset.gallery))));
+  grid.querySelectorAll(".gallery-button").forEach(button => button.addEventListener("click", () => { window.location.href = "product.html?id=" + encodeURIComponent(button.dataset.gallery); }));
 }
 
 function openGallery(id) {
