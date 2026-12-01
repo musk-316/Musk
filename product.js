@@ -21,11 +21,28 @@ async function showProduct(){
  root.querySelector("#wishlistToggle").addEventListener("click",()=>{let ids=readWish(),exists=ids.includes(String(p.id));localStorage.setItem(wishKey,JSON.stringify(exists?ids.filter(x=>x!==String(p.id)):[...ids,String(p.id)]));const b=root.querySelector("#wishlistToggle");b.classList.toggle("saved",!exists);b.textContent=exists?"♡ ADD TO WISHLIST":"♥ SAVED TO WISHLIST";});
  root.querySelector("#orderOnInstagram").addEventListener("click",()=>{
   const note=root.querySelector("#productOrderNote");
-  const dmWindow=window.open("https://ig.me/m/siraj_ahmad203","_blank","noopener,noreferrer");
-  const fallbackCopy=()=>{const field=document.createElement("textarea");field.value=p.name;field.setAttribute("readonly","");field.style.position="fixed";field.style.opacity="0";document.body.appendChild(field);field.select();let ok=false;try{ok=document.execCommand("copy")}catch{}field.remove();return ok;};
-  if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(p.name).then(()=>{note.textContent="Copied: "+p.name+" — paste it into your Instagram DM.";}).catch(()=>{note.textContent=fallbackCopy()?"Copied: "+p.name+" — paste it into your Instagram DM.":"Instagram opened. Please copy the product name: "+p.name;});}
-  else{note.textContent=fallbackCopy()?"Copied: "+p.name+" — paste it into your Instagram DM.":"Instagram opened. Please copy the product name: "+p.name;}
-  if(!dmWindow)note.textContent="Your browser blocked the new tab. Allow pop-ups, then tap ORDER ON INSTAGRAM again.";
+  const message=p.name;
+  let copied=false;
+  // Copy synchronously during the click, before navigating away.
+  const field=document.createElement("textarea");
+  field.value=message;
+  field.setAttribute("readonly","");
+  field.style.position="fixed";
+  field.style.left="-9999px";
+  document.body.appendChild(field);
+  field.select();
+  try{copied=document.execCommand("copy");}catch{}
+  field.remove();
+  // Use the modern clipboard API as an additional attempt where permitted.
+  if(navigator.clipboard&&navigator.clipboard.writeText){
+   navigator.clipboard.writeText(message).then(()=>{note.textContent="Copied: "+message+" — paste it into the Instagram chat.";}).catch(()=>{note.textContent=copied?"Copied: "+message+" — paste it into the Instagram chat.":"Instagram opened. Copy the product name: "+message;});
+  }else{
+   note.textContent=copied?"Copied: "+message+" — paste it into the Instagram chat.":"Instagram opened. Copy the product name: "+message;
+  }
+  // Open the DM immediately from the click gesture so popup blockers are less likely to stop it.
+  const dmWindow=window.open("https://ig.me/m/siraj_ahmad203","_blank");
+  if(dmWindow){dmWindow.opener=null;}
+  else{note.textContent="Your browser blocked the Instagram tab. Allow pop-ups, then tap ORDER ON INSTAGRAM again. Product: "+message;}
  });
  root.querySelector("#reviewForm").addEventListener("submit",submitReview);
  const viewer=document.createElement("div");viewer.className="photo-viewer";viewer.id="photoViewer";viewer.innerHTML='<button class="photo-viewer-close" type="button" aria-label="Close photo">×</button><button class="photo-viewer-arrow photo-viewer-prev" type="button" aria-label="Previous photo">‹</button><img class="photo-viewer-image" alt="'+esc(p.name)+'"><button class="photo-viewer-arrow photo-viewer-next" type="button" aria-label="Next photo">›</button><span class="photo-viewer-count"></span>';document.body.appendChild(viewer);
