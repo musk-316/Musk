@@ -10,6 +10,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="style.css?v=20261201-fixes">
+  <link rel="manifest" href="manifest.webmanifest">
 </head>
 <body>
   <div class="announcement">EVERYDAY COMFORT. YOUR OWN CLASS. <span>✦</span> MADE FOR YOUR MOVE.</div>
@@ -85,5 +86,10 @@
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
   <script src="supabase-config.js"></script>
   <script src="script.js?v=20261201-store-fixes"></script>
+<script>
+if ("serviceWorker" in navigator) {
+ window.addEventListener("load", () => navigator.serviceWorker.register("./sw.js").catch(error => console.warn("MUSK offline setup:", error)));
+}
+</script>
 </body>
 </html>
