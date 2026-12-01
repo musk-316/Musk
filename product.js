@@ -9,8 +9,11 @@ async function showProduct() {
   const { data: p, error } = await db.from("products").select("*").eq("id", id).maybeSingle();
   if (error || !p) { root.innerHTML = '<p class="product-page-error">We could not load this product. <a href="index.html#shop">Return to shop</a>.</p>'; console.error(error); return; }
   const photos = [p.image_url, ...(Array.isArray(p.extra_images) ? p.extra_images.map(item => typeof item === "string" ? item : item.image_url) : [])].filter(Boolean);
-  const main = photos[0] ? '<div class="product-page-image-area"><figure class="product-page-main-image"><img id="selectedProductImage" src="' + esc(photos[0]) + '" alt="' + esc(p.name) + '"></figure><div class="product-page-thumbs">' + photos.map((url,i)=>'<button class="product-page-thumb ' +(i===0?"active":"")+ '" type="button" data-photo="' + i + '"><img src="' + esc(url) + '" alt="Product photo ' + (i+1) + '"></button>').join("") + '</div></div>' : '<div class="product-page-error">Product photo coming soon.</div>';
-  const extras = photos.slice(1);
+  let activePhoto = 0;
+  const main = photos[0] ? '<div class="product-page-image-area"><figure class="product-page-main-image"><img id="selectedProductImage" src="' + esc(photos[0]) + '" alt="' + esc(p.name) + '">' +
+    (photos.length > 1 ? '<button class="product-image-arrow prev" type="button" aria-label="Previous photo">‹</button><button class="product-image-arrow next" type="button" aria-label="Next photo">›</button><span class="product-image-counter" id="productImageCounter">1 / ' + photos.length + '</span>' : '') +
+    '</figure><div class="product-page-thumbs">' + photos.map((url,i)=>'<button class="product-page-thumb ' +(i===0?"active":"")+ '" type="button" data-photo="' + i + '"><img src="' + esc(url) + '" alt="Product photo ' + (i+1) + '"></button>').join("") + '</div></div>' : '<div class="product-page-error">Product photo coming soon.</div>';
+  const extras = [];
   root.innerHTML =
     '<div class="product-page-top"><span>THE MUSK COLLECTION</span><a class="back-shop" href="collection.html">← BACK TO COLLECTION</a></div>' +
     '<div class="product-page-layout">' + main +
@@ -21,8 +24,20 @@ async function showProduct() {
     (p.product_type === "set" && p.set_contents ? '<div class="product-page-includes"><strong>WHAT’S INCLUDED</strong><p>' + esc(p.set_contents) + '</p></div>' : '') +
     '<p class="product-page-category">' + photos.length + (photos.length === 1 ? ' PHOTO' : ' PHOTOS') + '</p>' +
     '<button class="product-page-add" type="button">CONTACT TO ORDER</button></section></div>' +
-    (extras.length ? '<section class="product-page-gallery"><h2>More product photos</h2>' + extras.map((url,i) => '<figure class="product-page-extra"><img src="' + esc(url) + '" alt="' + esc(p.name) + ' photo ' + (i+2) + '" loading="lazy"><figcaption>PHOTO ' + String(i+2).padStart(2,"0") + ' / ' + String(photos.length).padStart(2,"0") + '</figcaption></figure>').join("") + '</section>' : '');
-  root.querySelectorAll("[data-photo]").forEach(button=>button.addEventListener("click",()=>{const n=Number(button.dataset.photo);const img=root.querySelector("#selectedProductImage");if(img)img.src=photos[n];root.querySelectorAll(".product-page-thumb").forEach(t=>t.classList.toggle("active",t===button));}));
+
+  function showPhoto(index) {
+    activePhoto = (index + photos.length) % photos.length;
+    const image = root.querySelector("#selectedProductImage");
+    if (image) image.src = photos[activePhoto];
+    const counter = root.querySelector("#productImageCounter");
+    if (counter) counter.textContent = (activePhoto + 1) + " / " + photos.length;
+    root.querySelectorAll(".product-page-thumb").forEach((thumb,i)=>thumb.classList.toggle("active",i===activePhoto));
+  }
+  root.querySelectorAll("[data-photo]").forEach(button=>button.addEventListener("click",()=>showPhoto(Number(button.dataset.photo))));
+  const previous = root.querySelector(".product-image-arrow.prev");
+  const next = root.querySelector(".product-image-arrow.next");
+  if (previous) previous.addEventListener("click",()=>showPhoto(activePhoto-1));
+  if (next) next.addEventListener("click",()=>showPhoto(activePhoto+1));
   root.querySelector(".product-page-add").addEventListener("click", () => {
     const message = "Hi MUSK, I'm interested in " + p.name + " (" + money(p.price) + ").";
     window.location.href = "https://www.instagram.com/musk/";
