@@ -62,21 +62,25 @@ function renderProductDetail(id) {
     detail.className = "product-detail-section";
     document.getElementById("shop").insertAdjacentElement("afterend", detail);
   }
-  const extraPhotos = photos.slice(1);
-  const photoMarkup = photos.length
-    ? photos.map((url, index) => '<figure class="detail-photo"><img src="' + escapeHTML(url) + '" alt="' + escapeHTML(p.name) + ' photo ' + (index + 1) + '" loading="lazy"><figcaption>VIEW ' + String(index + 1).padStart(2, "0") + ' / ' + String(photos.length).padStart(2, "0") + '</figcaption></figure>').join("")
+  const mainPhoto = photos[0]
+    ? '<figure class="detail-main-photo"><img src="' + escapeHTML(photos[0]) + '" alt="' + escapeHTML(p.name) + '" loading="lazy"></figure>'
     : '<div class="detail-no-photo">Product photos will be added soon.</div>';
+  const extraPhotos = photos.slice(1);
+  const extraMarkup = extraPhotos.length
+    ? '<div class="detail-extra-photos"><p class="eyebrow">MORE VIEWS</p>' + extraPhotos.map((url, index) => '<figure class="detail-photo"><img src="' + escapeHTML(url) + '" alt="' + escapeHTML(p.name) + ' additional photo ' + (index + 1) + '" loading="lazy"><figcaption>DETAIL VIEW ' + String(index + 1).padStart(2, "0") + '</figcaption></figure>').join("") + '</div>'
+    : '';
   const related = products.filter(item => Number(item.id) !== Number(p.id)).slice(0, 4);
   detail.innerHTML =
     '<div class="detail-topline"><span>THE MUSK COLLECTION</span><button class="detail-back" type="button">← BACK TO COLLECTION</button></div>' +
-    '<div class="detail-layout"><div class="detail-photo-column">' + photoMarkup + '</div>' +
+    '<div class="detail-main-wrap">' + mainPhoto +
     '<div class="detail-info-column"><p class="eyebrow">PRODUCT DETAILS</p><h2>' + escapeHTML(p.name) + '</h2>' +
     '<p class="detail-category">' + escapeHTML(p.category || "MUSK") + (p.product_type === "set" ? ' · SET / BUNDLE' : '') + '</p>' +
     '<p class="detail-price">' + money(p.price) + '</p>' +
     (p.description ? '<p class="detail-description">' + escapeHTML(p.description) + '</p>' : '') +
     (p.product_type === "set" && p.set_contents ? '<div class="detail-includes"><span>WHAT’S INCLUDED</span><p>' + escapeHTML(p.set_contents) + '</p></div>' : '') +
     '<button class="detail-add" type="button" data-detail-add="' + Number(p.id) + '">ADD TO BAG +</button>' +
-    '<p class="detail-photo-count">' + photos.length + (photos.length === 1 ? ' PHOTO' : ' PHOTOS') + ' · SCROLL TO EXPLORE EVERY ANGLE</p></div></div>' +
+    '<p class="detail-photo-count">' + photos.length + (photos.length === 1 ? ' PHOTO' : ' PHOTOS') + ' · SCROLL DOWN TO SEE MORE VIEWS</p></div></div>' +
+    extraMarkup +
     (related.length ? '<div class="detail-more"><p class="eyebrow">KEEP EXPLORING</p><h3>More to explore<span>.</span></h3><div class="detail-related">' + related.map(item => '<button class="related-piece" type="button" data-related="' + Number(item.id) + '">' + (item.image_url ? '<img src="' + escapeHTML(item.image_url) + '" alt="' + escapeHTML(item.name) + '" loading="lazy">' : '<span class="related-placeholder">MUSK</span>') + '<span>' + escapeHTML(item.name) + '</span><strong>' + money(item.price) + '</strong></button>').join("") + '</div></div>' : '');
   detail.hidden = false;
   detail.querySelector(".detail-back").addEventListener("click", () => {
