@@ -50,8 +50,19 @@
     host.querySelectorAll("[data-delete]").forEach(button => button.addEventListener("click", () => deleteProduct(Number(button.dataset.delete))));
   }
 
+  function renderExistingExtraImages(p) {
+    const host = $("existingExtraImages");
+    const photos = p && Array.isArray(p.extra_images) ? p.extra_images : [];
+    if (!photos.length) { host.innerHTML = ""; return; }
+    host.innerHTML = '<p class="hint">Current extra photos — tick any photo you want to remove when you save.</p>' + photos.map((photo, index) => {
+      const url = typeof photo === "string" ? photo : photo.image_url;
+      return '<label class="existing-photo"><img src="' + escapeHTML(url || "") + '" alt="Extra photo ' + (index + 1) + '"><span><input type="checkbox" data-remove-extra="' + index + '"> Remove photo ' + (index + 1) + '</span></label>';
+    }).join("");
+  }
+
   function resetForm() {
     $("productForm").reset();
+    $("existingExtraImages").innerHTML = "";
     $("productId").value = "";
     $("editorTitle").textContent = "Add a product";
     $("saveProductButton").textContent = "SAVE PRODUCT";
@@ -72,6 +83,7 @@
     $("productDescription").value = p.description || "";
     $("productImage").value = "";
     $("extraImages").value = "";
+    renderExistingExtraImages(p);
     $("editorTitle").textContent = "Edit product";
     $("saveProductButton").textContent = "UPDATE PRODUCT";
     $("cancelEditButton").classList.remove("hidden");
@@ -125,17 +137,18 @@
       const file = $("productImage").files[0];
       const extraFiles = Array.from($("extraImages").files || []);
       if (file) Object.assign(payload, await uploadImage(file));
-      if (extraFiles.length) {
-        const uploaded = await Promise.all(extraFiles.map(uploadImage));
-        const previous = existing && Array.isArray(existing.extra_images) ? existing.extra_images : [];
-        payload.extra_images = [...previous, ...uploaded.map(item => ({ image_url:item.image_url, image_path:item.image_path }))];
-      } else if (existing) {
-        payload.extra_images = Array.isArray(existing.extra_images) ? existing.extra_images : [];
-      }
+      const previousExtra = existing && Array.isArray(existing.extra_images) ? existing.extra_images : [];
+      const removeIndexes = new Set(Array.from(document.querySelectorAll("[data-remove-extra]:checked")).map(input => Number(input.dataset.removeExtra)));
+      const removedExtra = previousExtra.filter((photo, index) => removeIndexes.has(index));
+      const keptExtra = previousExtra.filter((photo, index) => !removeIndexes.has(index));
+      const uploadedExtra = extraFiles.length ? await Promise.all(extraFiles.map(uploadImage)) : [];
+      if (id || extraFiles.length) payload.extra_images = [...keptExtra, ...uploadedExtra];
       if (id) {
         const { error } = await db.from("products").update(payload).eq("id", Number(id));
         if (error) throw error;
-        if (file && existing?.image_path) await db.storage.from("musk-products").remove([existing.image_path]);
+        const oldPaths = removedExtra.map(photo => typeof photo === "object" ? photo.image_path : null).filter(Boolean);
+        if (file && existing?.image_path) oldPaths.push(existing.image_path);
+        if (oldPaths.length) await db.storage.from("musk-products").remove(oldPaths);
       } else {
         const { error } = await db.from("products").insert(payload);
         if (error) throw error;
